@@ -70,6 +70,20 @@ export default {
     } catch (err) {
       return json({ error: 'Error del servidor' }, 500);
     }
+    // Página de inicio: pone la dirección completa del sitio en las etiquetas de vista previa
+    // (WhatsApp, Facebook, etc.), así funciona con cualquier dominio.
+    if (p === '/' || p === '/index.html') {
+      const res = await env.ASSETS.fetch(request);
+      if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+      const origin = url.origin;
+      const abs = { attr: 'content' };
+      const fix = (val) => val.replace(/^https?:\/\/[^/]+/, origin);
+      return new HTMLRewriter()
+        .on('meta[property^="og:"], meta[name^="twitter:"]', {
+          element(el) { const c = el.getAttribute(abs.attr); if (c && /^https?:\/\//.test(c)) el.setAttribute(abs.attr, fix(c)); },
+        })
+        .transform(res);
+    }
     return env.ASSETS.fetch(request);
   },
 };

@@ -172,3 +172,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 
 .toast{visibility:hidden;position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:999px;font-weight:600;z-index:60;transition:transform .3s}
 .toast.show{visibility:visible;transform:translate(-50%,0)}
+
+.price-tag{gap:1.6rem}
+.price-tag>div{display:flex;flex-direction:column}
+.price-tag .unit{font-size:.9rem}
+.prices{display:flex;gap:1rem;margin:0;font-size:.95rem;color:var(--muted)}
+.prices b{color:var(--green);font-size:1.05rem}
+.card-img.has-alt img.alt{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.card:hover .card-img.has-alt img.alt{opacity:1}
+.badge-red{background:var(--red)}
+.especial-wrap{padding-top:0}
+.especial .sizes button{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:.45rem .7rem}
+.especial .sizes button i{font-style:normal;font-size:.68rem;font-weight:500;opacity:.7}
+.sizes button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.calc-row+.calc-row{margin-top:.5rem}
+.calc-lbl{min-width:4.2rem;font-weight:600}

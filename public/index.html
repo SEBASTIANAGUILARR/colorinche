@@ -6,7 +6,7 @@
 <title>Colorinche · Camisetas navideñas para toda la familia</title>
 <meta name="description" content="Camisetas navideñas Colorinche: diseños llenos de color para niños y adultos. Hechas en Barranquilla, envíos a toda Colombia. Pide por WhatsApp.">
 <meta property="og:title" content="Colorinche · Camisetas navideñas 🎄">
-<meta property="og:description" content="Haz match en familia esta Navidad. Tallas para niños y adultos, envíos a toda Colombia. $55.000 c/u.">
+<meta property="og:description" content="Haz match en familia esta Navidad. Adultos $55.000 · Niños $50.000. Envíos a toda Colombia.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#D7263D">
@@ -33,6 +33,7 @@
   </a>
   <nav class="links">
     <a href="#disenos">Diseños</a>
+    <a href="#especial">$30.000</a>
     <a href="#como">Cómo comprar</a>
     <a href="#empresas">Empresas</a>
     <a href="#preguntas">Preguntas</a>
@@ -52,8 +53,8 @@
     <h1>Diciembre se viste de <span class="hl-red">color</span>.</h1>
     <p class="lead">Camisetas navideñas para hacer <b>match en familia</b>: con tus hijos, tu pareja, tus papás o tus amigos. Diseños llenos de alegría caribeña, hechos en Barranquilla.</p>
     <div class="price-tag">
-      <span class="amount">$55.000</span>
-      <span class="unit">por camiseta · niños y adultos</span>
+      <div><span class="amount">$55.000</span><span class="unit">adultos</span></div>
+      <div><span class="amount">$50.000</span><span class="unit">niños</span></div>
     </div>
     <div class="hero-ctas">
       <a href="#disenos" class="btn btn-red">Elegir mi diseño</a>
@@ -66,7 +67,7 @@
     </ul>
   </div>
   <div class="hero-img">
-    <img src="/img/coleccion.webp" alt="Nueva colección de camisetas navideñas Colorinche" width="1100" height="1100">
+    <img src="/img/familia.webp" alt="Familia con camisetas navideñas Colorinche" width="1100" height="1005">
     <div class="sticker">¡Hasta el Grinch quiere la suya!</div>
   </div>
 </section>
@@ -81,25 +82,41 @@
   <div class="section-head">
     <p class="kicker">Elige, combina y pide</p>
     <h2>Los diseños de esta Navidad</h2>
-    <p>Todas a <b>$55.000</b>. Escoge el diseño, la talla y cuántas quieres. Puedes mezclar tallas de niño y de adulto en el mismo pedido.</p>
+    <p>Adultos <b>$55.000</b> · Niños <b>$50.000</b>. Todas las tallas disponibles. Escoge el diseño, la talla y cuántas quieres; puedes mezclar tallas de niño y de adulto en el mismo pedido.</p>
   </div>
   <div class="products" id="products"></div>
-  <p class="more-designs">¿Buscas otro diseño? Tenemos más modelos en el catálogo completo. <a href="#" data-wa="catalogo">Pídelo por WhatsApp →</a></p>
+</section>
+
+<section id="especial" class="section especial-wrap">
+  <div class="section-head">
+    <p class="kicker">Especial de Navidad · últimas unidades</p>
+    <h2>A <span class="hl-red">$30.000</span> cada una</h2>
+    <p>Pocas unidades por talla. Cuando se acaban, se acaban.</p>
+  </div>
+  <div class="products" id="especiales"></div>
+  <p class="more-designs">¿Buscas otro diseño o talla? Pide el catálogo completo. <a href="#" data-wa="catalogo">Escríbenos por WhatsApp →</a></p>
 </section>
 
 <section class="match">
-  <div class="match-img"><img src="/img/its-time.webp" alt="Camisetas Santa Cool y Ho Ho" loading="lazy"></div>
+  <div class="match-img"><img src="/img/santa-cool-familia.webp" alt="Familia con camisetas Santa Cool" loading="lazy"></div>
   <div class="match-text">
     <p class="kicker">Haz match</p>
     <h2>Una para cada uno de la familia</h2>
     <p>Vestirse igual es la forma más divertida de contagiarse del espíritu navideño y de tener la foto que vas a recordar siempre. Arma el pedido de toda la familia de una vez: papá, mamá, los niños, los abuelos…</p>
     <div class="calc">
-      <label for="famSize">¿Cuántos son en tu familia?</label>
+      <label>¿Cuántos son en tu familia?</label>
       <div class="calc-row">
-        <button type="button" data-fam="-1" aria-label="Menos">−</button>
-        <output id="famSize">4</output>
-        <button type="button" data-fam="1" aria-label="Más">+</button>
-        <span class="calc-total" id="famTotal">$220.000</span>
+        <span class="calc-lbl">Adultos</span>
+        <button type="button" data-fam="a" data-d="-1" aria-label="Menos adultos">−</button>
+        <output id="famA">2</output>
+        <button type="button" data-fam="a" data-d="1" aria-label="Más adultos">+</button>
+      </div>
+      <div class="calc-row">
+        <span class="calc-lbl">Niños</span>
+        <button type="button" data-fam="n" data-d="-1" aria-label="Menos niños">−</button>
+        <output id="famN">2</output>
+        <button type="button" data-fam="n" data-d="1" aria-label="Más niños">+</button>
+        <span class="calc-total" id="famTotal">$210.000</span>
       </div>
     </div>
     <a href="#disenos" class="btn btn-green">Armar el pedido familiar</a>
@@ -114,7 +131,7 @@
   </div>
   <div class="gallery">
     <figure><img src="/img/outfit.webp" alt="Idea de outfit con camiseta navideña y jeans" loading="lazy"><figcaption>Con jeans y tenis</figcaption></figure>
-    <figure><img src="/img/diciembre.webp" alt="Camiseta navideña Ho Ho puesta" loading="lazy"><figcaption>Así se ven puestas</figcaption></figure>
+    <figure><img src="/img/dulce-navidad-familia.webp" alt="Familia con camisetas Dulce Navidad" loading="lazy"><figcaption>Toda la familia combinada</figcaption></figure>
     <figure class="ig-card">
       <a href="https://www.instagram.com/colorinche.co/" target="_blank" rel="noopener">
         <span class="ig-handle">@colorinche.co</span>
@@ -181,7 +198,7 @@
     <p class="kicker">Resolvemos tus dudas</p>
     <h2>Preguntas frecuentes</h2>
   </div>
-  <details><summary>¿Cuánto cuesta cada camiseta?</summary><p>Cada camiseta navideña cuesta $55.000, en talla de niño o de adulto. El envío se calcula según tu ciudad y te lo confirmamos por WhatsApp antes de pagar.</p></details>
+  <details><summary>¿Cuánto cuesta cada camiseta?</summary><p>La nueva colección cuesta $55.000 en talla de adulto y $50.000 en talla de niño. Los diseños del Especial de Navidad están a $30.000 cada uno (unidades limitadas). El envío se calcula según tu ciudad y te lo confirmamos por WhatsApp antes de pagar.</p></details>
   <details><summary>¿Hacen envíos fuera de Barranquilla?</summary><p>Sí, enviamos a toda Colombia. Al recibir tu pedido te confirmamos el valor y el tiempo de entrega para tu ciudad.</p></details>
   <details><summary>¿Cómo sé qué talla pedir?</summary><p>Si tienes dudas, escríbenos por WhatsApp con la estatura y la talla que usa normalmente cada persona y te ayudamos a escoger.</p></details>
   <details><summary>¿Cómo pago?</summary><p>Cuando envías el pedido te respondemos por WhatsApp con el total y los medios de pago disponibles. Tu pedido se separa una vez confirmado el pago.</p></details>

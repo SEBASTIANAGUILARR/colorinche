@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorinche · Camisetas navideñas para toda la familia</title>
+<meta name="description" content="Camisetas navideñas Colorinche: diseños llenos de color para niños y adultos. Hechas en Barranquilla, envíos a toda Colombia. Pide por WhatsApp.">
+<meta property="og:title" content="Colorinche · Camisetas navideñas 🎄">
+<meta property="og:description" content="Haz match en familia esta Navidad. Tallas para niños y adultos, envíos a toda Colombia. $55.000 c/u.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#D7263D">
+<link rel="icon" href="/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span id="countdown">🎄 Navidad está cerca</span>
+  <span class="sep">·</span>
+  <span>Envíos a toda Colombia 🇨🇴</span>
+  <span class="sep">·</span>
+  <span>Unidades limitadas</span>
+</div>
+
+<header class="nav">
+  <a href="#" class="brand" aria-label="Colorinche inicio">
+    <img src="/img/logo.webp" alt="" width="40" height="40">
+    <span>Color<b>inche</b></span>
+  </a>
+  <nav class="links">
+    <a href="#disenos">Diseños</a>
+    <a href="#como">Cómo comprar</a>
+    <a href="#empresas">Empresas</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="Ver mi pedido">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span>Mi pedido</span>
+    <em id="cartCount">0</em>
+  </button>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">Colección Navidad 2026</p>
+    <h1>Diciembre se viste de <span class="hl-red">color</span>.</h1>
+    <p class="lead">Camisetas navideñas para hacer <b>match en familia</b>: con tus hijos, tu pareja, tus papás o tus amigos. Diseños llenos de alegría caribeña, hechos en Barranquilla.</p>
+    <div class="price-tag">
+      <span class="amount">$55.000</span>
+      <span class="unit">por camiseta · niños y adultos</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#disenos" class="btn btn-red">Elegir mi diseño</a>
+      <a href="#empresas" class="btn btn-ghost">Pedidos para empresas</a>
+    </div>
+    <ul class="perks">
+      <li>🎅 Tallas niño y adulto</li>
+      <li>🚚 Envíos a toda Colombia</li>
+      <li>🇨🇴 Hecho en Colombia</li>
+    </ul>
+  </div>
+  <div class="hero-img">
+    <img src="/img/coleccion.webp" alt="Nueva colección de camisetas navideñas Colorinche" width="1100" height="1100">
+    <div class="sticker">¡Hasta el Grinch quiere la suya!</div>
+  </div>
+</section>
+
+<section class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Novenas</span><span>✦</span><span>Fotos en familia</span><span>✦</span><span>Amigo secreto</span><span>✦</span><span>Cena del 24</span><span>✦</span><span>Fiesta de la oficina</span><span>✦</span><span>Novenas</span><span>✦</span><span>Fotos en familia</span><span>✦</span><span>Amigo secreto</span><span>✦</span><span>Cena del 24</span><span>✦</span><span>Fiesta de la oficina</span><span>✦</span>
+  </div>
+</section>
+
+<section id="disenos" class="section">
+  <div class="section-head">
+    <p class="kicker">Elige, combina y pide</p>
+    <h2>Los diseños de esta Navidad</h2>
+    <p>Todas a <b>$55.000</b>. Escoge el diseño, la talla y cuántas quieres. Puedes mezclar tallas de niño y de adulto en el mismo pedido.</p>
+  </div>
+  <div class="products" id="products"></div>
+  <p class="more-designs">¿Buscas otro diseño? Tenemos más modelos en el catálogo completo. <a href="#" data-wa="catalogo">Pídelo por WhatsApp →</a></p>
+</section>
+
+<section class="match">
+  <div class="match-img"><img src="/img/its-time.webp" alt="Camisetas Santa Cool y Ho Ho" loading="lazy"></div>
+  <div class="match-text">
+    <p class="kicker">Haz match</p>
+    <h2>Una para cada uno de la familia</h2>
+    <p>Vestirse igual es la forma más divertida de contagiarse del espíritu navideño y de tener la foto que vas a recordar siempre. Arma el pedido de toda la familia de una vez: papá, mamá, los niños, los abuelos…</p>
+    <div class="calc">
+      <label for="famSize">¿Cuántos son en tu familia?</label>
+      <div class="calc-row">
+        <button type="button" data-fam="-1" aria-label="Menos">−</button>
+        <output id="famSize">4</output>
+        <button type="button" data-fam="1" aria-label="Más">+</button>
+        <span class="calc-total" id="famTotal">$220.000</span>
+      </div>
+    </div>
+    <a href="#disenos" class="btn btn-green">Armar el pedido familiar</a>
+  </div>
+</section>
+
+<section class="outfits section">
+  <div class="section-head">
+    <p class="kicker">Ideas de outfit</p>
+    <h2>Con jeans, falda o pantalón elegante</h2>
+    <p>Una camiseta navideña también puede ser parte de un outfit espectacular.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="/img/outfit.webp" alt="Idea de outfit con camiseta navideña y jeans" loading="lazy"><figcaption>Con jeans y tenis</figcaption></figure>
+    <figure><img src="/img/diciembre.webp" alt="Camiseta navideña Ho Ho puesta" loading="lazy"><figcaption>Así se ven puestas</figcaption></figure>
+    <figure class="ig-card">
+      <a href="https://www.instagram.com/colorinche.co/" target="_blank" rel="noopener">
+        <span class="ig-handle">@colorinche.co</span>
+        <span>Síguenos en Instagram para ver más looks, videos y novedades</span>
+        <span class="btn btn-ghost-light">Ver Instagram</span>
+      </a>
+    </figure>
+  </div>
+</section>
+
+<section id="como" class="section steps-wrap">
+  <div class="section-head">
+    <p class="kicker">Fácil y rápido</p>
+    <h2>Cómo comprar</h2>
+  </div>
+  <ol class="steps">
+    <li><span>1</span><h3>Elige</h3><p>Escoge diseño, talla y cantidad y agrégalos a tu pedido.</p></li>
+    <li><span>2</span><h3>Envía</h3><p>Pon tus datos y envía el pedido. Se abre WhatsApp con todo listo.</p></li>
+    <li><span>3</span><h3>Confirma</h3><p>Te respondemos con el total con envío y las opciones de pago.</p></li>
+    <li><span>4</span><h3>Recibe</h3><p>Te lo enviamos a cualquier ciudad de Colombia. ¡A estrenar!</p></li>
+  </ol>
+</section>
+
+<section id="empresas" class="section b2b">
+  <div class="b2b-grid">
+    <div class="b2b-text">
+      <p class="kicker light">Para empresas y negocios</p>
+      <h2>Regalos de Navidad para tu equipo y uniformes todo el año</h2>
+      <p>Sorprende a tus empleados o clientes con camisetas navideñas para la fiesta de fin de año. Hacemos pedidos por volumen con precio especial.</p>
+      <p>Y si necesitas <b>uniformes o dotación</b>, nuestro taller <b>Industria Vestimenta</b> en Barranquilla confecciona uniformes para empresas, restaurantes, clínicas, colegios y negocios, con la calidad que potencia tu imagen.</p>
+      <ul class="b2b-list">
+        <li>✔ Precio especial por volumen</li>
+        <li>✔ Uniformes y dotación a la medida</li>
+        <li>✔ Confección propia en Barranquilla</li>
+        <li>✔ Cotización rápida por WhatsApp</li>
+      </ul>
+      <a class="iv-link" href="https://www.instagram.com/industriavestimenta/" target="_blank" rel="noopener">Ver trabajos de Industria Vestimenta en Instagram →</a>
+    </div>
+    <form class="b2b-form" id="b2bForm">
+      <h3>Pide tu cotización</h3>
+      <label>¿Qué necesitas?
+        <select name="interes" required>
+          <option value="Camisetas navideñas para mi equipo">Camisetas navideñas para mi equipo</option>
+          <option value="Uniformes / dotación">Uniformes / dotación</option>
+          <option value="Las dos cosas">Las dos cosas</option>
+        </select>
+      </label>
+      <label>Empresa o negocio<input name="empresa" required autocomplete="organization"></label>
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <div class="row2">
+        <label>WhatsApp / teléfono<input name="telefono" required inputmode="tel" autocomplete="tel"></label>
+        <label>Ciudad<input name="ciudad" required autocomplete="address-level2"></label>
+      </div>
+      <label>¿Cuántas personas o prendas, aprox.?<input name="cantidad" inputmode="numeric" placeholder="Ej. 25"></label>
+      <label>Detalles<textarea name="notas" rows="3" placeholder="Fecha que lo necesitas, tipo de prenda, logo…"></textarea></label>
+      <button class="btn btn-yellow" type="submit">Enviar por WhatsApp</button>
+      <p class="form-note">Al enviar se abre WhatsApp con tu solicitud lista.</p>
+    </form>
+  </div>
+</section>
+
+<section id="preguntas" class="section faq">
+  <div class="section-head">
+    <p class="kicker">Resolvemos tus dudas</p>
+    <h2>Preguntas frecuentes</h2>
+  </div>
+  <details><summary>¿Cuánto cuesta cada camiseta?</summary><p>Cada camiseta navideña cuesta $55.000, en talla de niño o de adulto. El envío se calcula según tu ciudad y te lo confirmamos por WhatsApp antes de pagar.</p></details>
+  <details><summary>¿Hacen envíos fuera de Barranquilla?</summary><p>Sí, enviamos a toda Colombia. Al recibir tu pedido te confirmamos el valor y el tiempo de entrega para tu ciudad.</p></details>
+  <details><summary>¿Cómo sé qué talla pedir?</summary><p>Si tienes dudas, escríbenos por WhatsApp con la estatura y la talla que usa normalmente cada persona y te ayudamos a escoger.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Cuando envías el pedido te respondemos por WhatsApp con el total y los medios de pago disponibles. Tu pedido se separa una vez confirmado el pago.</p></details>
+  <details><summary>¿Llega antes de Navidad?</summary><p>Mientras antes pidas, mejor: son unidades limitadas y las transportadoras se congestionan en diciembre. Pide con tiempo y te confirmamos la fecha estimada de entrega.</p></details>
+  <details><summary>¿Hacen pedidos grandes para empresas?</summary><p>Sí. Para equipos de trabajo, colegios o eventos hacemos pedidos por volumen. <a href="#empresas">Pide tu cotización aquí</a>.</p></details>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-brand">
+    <img src="/img/logo.webp" alt="" width="56" height="56">
+    <p><b>Colorinche</b><br>Tan colorido como la alegría del Caribe 🍭✌🏻<br>Hecho en Barranquilla, Colombia</p>
+  </div>
+  <div class="foot-links">
+    <a href="#" data-wa="hola">WhatsApp +57 301 379 4646</a>
+    <a href="https://www.instagram.com/colorinche.co/" target="_blank" rel="noopener">Instagram @colorinche.co</a>
+    <a href="https://www.instagram.com/industriavestimenta/" target="_blank" rel="noopener">Industria Vestimenta · uniformes</a>
+  </div>
+  <p class="copy">© <span id="year">2026</span> Colorinche</p>
+</footer>
+
+<a href="#" class="wa-float" data-wa="hola" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1.1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<!-- Carrito -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Mi pedido">
+  <div class="drawer-head">
+    <h2>Mi pedido</h2>
+    <button id="closeCart" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total camisetas</span><b id="cartTotal">$0</b></div>
+    <p class="ship-note">+ envío según tu ciudad (te lo confirmamos por WhatsApp).</p>
+    <form id="orderForm" class="order-form">
+      <h3>Tus datos</h3>
+      <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+      <label>WhatsApp / celular<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="300 123 4567"></label>
+      <label>¿Cómo lo recibes?
+        <select name="entrega" id="entrega">
+          <option value="Envío a domicilio">Envío a domicilio</option>
+          <option value="Recoger en Barranquilla">Recoger en Barranquilla</option>
+        </select>
+      </label>
+      <div id="shipFields">
+        <label>Ciudad<input name="ciudad" autocomplete="address-level2" value=""></label>
+        <label>Dirección y barrio<input name="direccion" autocomplete="street-address"></label>
+      </div>
+      <label>Notas (opcional)<textarea name="notas" rows="2" placeholder="Ej. es un regalo, horario de entrega…"></textarea></label>
+      <button type="submit" class="btn btn-red btn-block" id="sendOrder">Enviar pedido por WhatsApp</button>
+      <p class="form-note">Te respondemos para confirmar el total y el pago. No pagas nada todavía.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

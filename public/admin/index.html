@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pedidos · Colorinche</title>
+<link rel="icon" href="/img/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7263D;--green:#138A4B;--yellow:#E9F53B;--ink:#1E1B24;--muted:#6B6472;--line:#E7DED2;--cream:#FFF7EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+header{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header img{width:38px;border-radius:50%}
+header .sp{flex:1}
+button,select,input{font:inherit}
+.btn{border:0;border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+main{padding:1.2rem;max-width:1100px;margin:0 auto}
+.login{max-width:360px;margin:15vh auto;background:#fff;padding:2rem;border-radius:20px;display:flex;flex-direction:column;gap:.8rem;text-align:center}
+.login input{padding:.8rem;border:1.5px solid var(--line);border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.stat{background:#fff;border-radius:16px;padding:1rem;border:1px solid var(--line)}
+.stat small{color:var(--muted);font-weight:600}
+.stat b{display:block;font-family:'Bricolage Grotesque';font-size:1.7rem}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:600}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters input{margin-left:auto;padding:.45rem .9rem;border:1.5px solid var(--line);border-radius:999px;min-width:200px}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.8rem;display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem}
+.order h2{font-size:1.15rem}
+.meta{color:var(--muted);font-size:.88rem}
+.items{margin:.3rem 0 0;padding-left:1.1rem}
+.right{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+.total{font-family:'Bricolage Grotesque';font-size:1.3rem;font-weight:800;color:var(--green)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;background:#eee;margin-left:.3rem;vertical-align:middle}
+.tag.empresa{background:var(--ink);color:#fff}.tag.ref{background:var(--yellow)}
+select.estado{padding:.4rem .6rem;border-radius:10px;border:1.5px solid var(--line);font-weight:700}
+.st-nuevo{background:#FFE7EA}.st-confirmado{background:#FFF4C7}.st-pagado{background:#DDF5E6}.st-enviado{background:#DDF0FF}.st-entregado{background:#E9E9E9}.st-cancelado{background:#f3f3f3;color:#999}
+.wa{color:#128C7E;font-weight:700;text-decoration:none}
+.note{grid-column:1/-1;display:flex;gap:.5rem}
+.note input{flex:1;padding:.45rem .7rem;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem}
+.empty{text-align:center;color:var(--muted);padding:3rem}
+@media(max-width:640px){.order{grid-template-columns:1fr}.right{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.filters input{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ESTADOS=['nuevo','confirmado','pagado','enviado','entregado','cancelado'];
+const pesos=n=>'$'+(n||0).toLocaleString('es-CO');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY=sessionStorage.getItem('ck')||localStorage.getItem('ck')||'';
+let pedidos=[],filtro='activos',q='';
+const app=document.getElementById('app');
+
+function login(msg=''){
+  app.innerHTML=`<form class="login" id="lf"><img src="/img/logo.webp" width="64" style="margin:0 auto;border-radius:50%"><h1>Pedidos</h1>
+  <input type="password" id="k" placeholder="Clave del panel" autocomplete="current-password" required>
+  <label style="font-size:.9rem"><input type="checkbox" id="rem"> Recordar en este dispositivo</label>
+  <button class="btn">Entrar</button><p style="color:var(--red)">${esc(msg)}</p></form>`;
+  document.getElementById('lf').onsubmit=e=>{e.preventDefault();KEY=document.getElementById('k').value;
+    sessionStorage.setItem('ck',KEY); if(document.getElementById('rem').checked) localStorage.setItem('ck',KEY); cargar();};
+}
+async function api(path,opt={}){
+  const r=await fetch(path,{...opt,headers:{'content-type':'application/json','x-admin-key':KEY,...(opt.headers||{})}});
+  if(r.status===401){localStorage.removeItem('ck');sessionStorage.removeItem('ck');login('Clave incorrecta');throw 0;}
+  return r.json();
+}
+async function cargar(){ try{ pedidos=(await api('/api/pedidos')).pedidos; render(); }catch(e){} }
+function waLink(p){
+  let tel=String(p.telefono||'').replace(/\D/g,''); if(tel.length===10) tel='57'+tel;
+  const msg=`¡Hola ${p.nombre?.split(' ')[0]||''}! Te escribimos de Colorinche sobre tu pedido #C${String(p.id).padStart(4,'0')} 🎄`;
+  return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+}
+function render(){
+  const act=pedidos.filter(p=>!['entregado','cancelado'].includes(p.estado));
+  const vendidos=pedidos.filter(p=>['pagado','enviado','entregado'].includes(p.estado));
+  const und=vendidos.reduce((s,p)=>s+p.items.reduce((a,i)=>a+i.cantidad,0),0);
+  const refs={}; pedidos.filter(p=>p.referido&&p.estado!=='cancelado').forEach(p=>refs[p.referido]=(refs[p.referido]||0)+1);
+  let lista=pedidos.filter(p=>filtro==='todos'||(filtro==='activos'?!['entregado','cancelado'].includes(p.estado):filtro==='empresa'?p.tipo==='empresa':p.estado===filtro));
+  if(q){const t=q.toLowerCase(); lista=lista.filter(p=>JSON.stringify(p).toLowerCase().includes(t));}
+  app.innerHTML=`<header><img src="/img/logo.webp"><h1>Pedidos Colorinche</h1><span class="sp"></span>
+    <button class="btn light" id="csv">Descargar Excel (CSV)</button><button class="btn light" id="rf">Actualizar</button><button class="btn light" id="out">Salir</button></header>
+  <main>
+    <div class="stats">
+      <div class="stat"><small>Por atender</small><b>${act.length}</b></div>
+      <div class="stat"><small>Nuevos</small><b>${pedidos.filter(p=>p.estado==='nuevo').length}</b></div>
+      <div class="stat"><small>Camisetas vendidas (pagadas)</small><b>${und}</b></div>
+      <div class="stat"><small>Vendido (pagado)</small><b>${pesos(vendidos.reduce((s,p)=>s+p.total,0))}</b></div>
+      <div class="stat"><small>Por código de referido</small><b style="font-size:1rem;line-height:1.5">${Object.entries(refs).map(([k,v])=>esc(k)+': '+v).join('<br>')||'—'}</b></div>
+    </div>
+    <div class="filters">${['activos','nuevo','confirmado','pagado','enviado','entregado','cancelado','empresa','todos'].map(f=>`<button data-f="${f}" class="${f===filtro?'on':''}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}
+      <input id="q" placeholder="Buscar nombre, ciudad, teléfono…" value="${esc(q)}"></div>
+    ${lista.length?lista.map(p=>`
+      <div class="order">
+        <div>
+          <h2>#C${String(p.id).padStart(4,'0')} · ${esc(p.nombre)} ${p.tipo==='empresa'?'<span class="tag empresa">Empresa</span>':''} ${p.referido?`<span class="tag ref">${esc(p.referido)}</span>`:''}</h2>
+          <div class="meta">${new Date(p.creado+'Z').toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'})} · <a class="wa" href="${waLink(p)}" target="_blank">WhatsApp ${esc(p.telefono)}</a></div>
+          <div class="meta">${p.tipo==='empresa'?`${esc(p.empresa)} · ${esc(p.interes)} · ${esc(p.ciudad)}${p.cantidad_aprox?' · aprox. '+esc(p.cantidad_aprox):''}`:`${esc(p.entrega)}${p.ciudad?' · '+esc(p.ciudad):''}${p.direccion?' · '+esc(p.direccion):''}`}</div>
+          ${p.items.length?`<ul class="items">${p.items.map(i=>`<li>${i.cantidad} × ${esc(i.producto)} – ${esc(i.talla)}</li>`).join('')}</ul>`:''}
+          ${p.notas?`<div class="meta" style="margin-top:.3rem">📝 ${esc(p.notas)}</div>`:''}
+        </div>
+        <div class="right">
+          ${p.total?`<span class="total">${pesos(p.total)}</span>`:''}
+          <select class="estado st-${p.estado}" data-id="${p.id}">${ESTADOS.map(e=>`<option ${e===p.estado?'selected':''}>${e}</option>`).join('')}</select>
+        </div>
+        <div class="note"><input data-note="${p.id}" placeholder="Nota interna (guía de envío, pago, etc.)" value="${esc(p.nota_interna)}"></div>
+      </div>`).join(''):'<p class="empty">No hay pedidos aquí todavía.</p>'}
+  </main>`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;render();});
+  const qi=document.getElementById('q'); qi.oninput=()=>{q=qi.value;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(q.length,q.length);};
+  document.getElementById('rf').onclick=cargar;
+  document.getElementById('out').onclick=()=>{localStorage.removeItem('ck');sessionStorage.removeItem('ck');KEY='';login();};
+  document.getElementById('csv').onclick=csv;
+  app.querySelectorAll('select.estado').forEach(s=>s.onchange=async()=>{await api('/api/pedidos/'+s.dataset.id,{method:'PATCH',body:JSON.stringify({estado:s.value})});pedidos.find(p=>p.id==s.dataset.id).estado=s.value;render();});
+  app.querySelectorAll('[data-note]').forEach(i=>i.onchange=async()=>{await api('/api/pedidos/'+i.dataset.note,{method:'PATCH',body:JSON.stringify({nota_interna:i.value})});pedidos.find(p=>p.id==i.dataset.note).nota_interna=i.value;});
+}
+function csv(){
+  const cols=['numero','fecha','estado','tipo','nombre','telefono','entrega','ciudad','direccion','empresa','interes','productos','unidades','total','referido','notas','nota_interna'];
+  const rows=pedidos.map(p=>[ 'C'+String(p.id).padStart(4,'0'),p.creado,p.estado,p.tipo,p.nombre,p.telefono,p.entrega,p.ciudad,p.direccion,p.empresa,p.interes,
+    p.items.map(i=>`${i.cantidad}x ${i.producto} ${i.talla}`).join(' | '),p.items.reduce((a,i)=>a+i.cantidad,0),p.total,p.referido,p.notas,p.nota_interna]);
+  const txt='﻿'+[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='pedidos-colorinche.csv';a.click();
+}
+KEY?cargar():login();
+</script>
+</body>
+</html>

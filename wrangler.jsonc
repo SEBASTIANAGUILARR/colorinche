@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "colorinche",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "colorinche-pedidos",
+      "database_id": "17853476-cc0b-44b0-8ff2-b3d7127b9672"
+    }
+  ],
+  "observability": { "enabled": true }
+}
